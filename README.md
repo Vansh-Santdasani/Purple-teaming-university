@@ -43,3 +43,6 @@ Keep the repository free of passwords, API keys, personal notes, customer/employ
 
 ## Ollama only when you want it
 Lessons, progress and journal work without it. Open Ollama before a mentor session and quit it from the menu bar afterwards; turn off its launch at login. `ollama stop qwen3:4b` frees the model immediately.
+
+## Layout
+`index.html` is the study path. `classic.html` keeps the schedule planner, backup and checklists. Upload every file in this folder.
