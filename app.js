@@ -1,61 +1,37 @@
-const R={
-bandit:['OverTheWire Bandit','overthewire.org/wargames/bandit/'],unhatched:['NDG Linux Unhatched','www.netdevgroup.com/online/courses/open-source/linux-unhatched'],
-net:['Cisco Networking Basics','www.netacad.com/courses/networking-basics/how-routers-work?courseLang=en-US'],shark:['Wireshark documentation','www.wireshark.org/docs/'],nmap:['Nmap reference guide','nmap.org/book/man.html'],utm:['UTM virtual machines','getutm.app/'],
-splunk:['Cisco: Introduction to Splunk','www.netacad.com/courses/splunk-introduction-to-splunk?courseLang=en-US'],soc:['Cisco: Splunk for the defense analyst','www.netacad.com/courses/splunk-security-operations-and-the-defense-analyst?courseLang=en-US'],
-sysmon:['Microsoft Sysmon','learn.microsoft.com/sysinternals/downloads/sysmon'],btlo:['Blue Team Labs Online','blueteamlabs.online/'],wazuh:['Wazuh quickstart','documentation.wazuh.com/current/quickstart.html'],
-paths:['PortSwigger learning paths','portswigger.net/web-security/learning-paths/'],sqli:['PortSwigger: SQL injection','portswigger.net/web-security/sql-injection'],xss:['PortSwigger: cross-site scripting','portswigger.net/web-security/cross-site-scripting'],auth:['PortSwigger: authentication','portswigger.net/web-security/authentication'],access:['PortSwigger: access control','portswigger.net/web-security/access-control'],ssrf:['PortSwigger: SSRF','portswigger.net/web-security/ssrf'],
-attack:['MITRE ATT&CK resources','attack.mitre.org/resources/'],nav:['ATT&CK Navigator','mitre-attack.github.io/attack-navigator/'],art:['Atomic Red Team: getting started','www.atomicredteam.io/docs/invoke-atomicredteam/getting-started'],sigma:['Sigma rules and guide','github.com/SigmaHQ/sigma'],spec:['Sigma specification','github.com/SigmaHQ/sigma-specification'],
-owasp:['OWASP LLM Top 10','github.com/GenAI-Security-Project/GenAI-LLM-Top10'],atlas:['MITRE ATLAS','atlas.mitre.org/'],llm:['PortSwigger: LLM attacks','portswigger.net/web-security/llm-attacks'],indirect:['Lab: indirect prompt injection','portswigger.net/web-security/llm-attacks/lab-indirect-prompt-injection'],ollama:['Ollama documentation','docs.ollama.com/'],garak:['garak reference','reference.garak.ai/en/stable/'],pyrit:['PyRIT documentation','microsoft.github.io/PyRIT/'],gh:['GitHub','github.com/']};
-// one row per module: resources, what to cover
-const M=`unhatched bandit|Navigation, files, help pages; Bandit levels 0 to 3
-unhatched bandit|Permissions, users, processes, logs
-net shark|DNS, TCP, TLS, HTTP; follow one request in a capture
-nmap utm|Host discovery, port states, service detection
-soc btlo|Alerts, triage, escalation; one beginner investigation
-splunk|Search, filter, stats, time ranges
-sysmon|Process, network and file events; event IDs 1, 3, 11
-btlo soc|Form a hypothesis, build a timeline
-wazuh utm|One server, one agent, one alert end to end
-attack paths|Scope, rules of engagement, phases of a test
-nmap|Enumeration and recording evidence
-sqli xss|Concept pages, then the apprentice labs
-auth access ssrf|Concept pages, then the apprentice labs
-attack nav|Tactics versus techniques; map one attack chain
-attack art|Pair each action with the telemetry it should leave
-art|Read a test before running it; run in a VM; clean up
-sigma spec|Rule fields, log sources, conditions, false positives
-sigma nav|Tune a noisy rule; mark real coverage
-art nav|Run, detect, fix, retest, report
-owasp atlas|Draw trust boundaries; map threats
-llm indirect|Direct and indirect injection, then the lab
-owasp llm|Retrieval permissions and data leakage
-ollama|Local API, model choice, logging
-garak|Choose probes, read failures, retest
-pyrit|Targets, attacks, scorers
-owasp atlas|Controls and the log fields that reveal abuse
-owasp atlas|Scope, data flow, threats, success criteria
-ollama gh|Smallest working app with deliberate weaknesses
-llm garak pyrit|Manual tests first, then automated
-owasp|One control per finding, then retest
-sigma wazuh|Log prompts safely; alert on abuse
-gh attack|Publish sanitised evidence; rehearse explaining it`.split('\n').map(l=>{const[a,b]=l.split('|');return[a.split(' '),b]});
-const P=[
-['Foundations','Explain what happens on a host and a network when someone runs a command or opens a site.'],
-['SOC analyst','Take an alert, gather evidence, build a timeline and defend your verdict.'],
-['Offensive basics','Perform a scoped test and write a finding an engineer can act on.'],
-['Detection engineering','Write a rule, prove it fires, measure its false positives and state what it misses.'],
-['AI security','Threat-model an LLM app, demonstrate an injection and verify a fix.'],
-['Portfolio','Walk an interviewer through one system you built, attacked, hardened and monitored.']];
-const done=(w,i)=>localStorage.getItem(taskStoragePrefix+w.week+'-'+i)==='1';
-const full=w=>w.tasks.every((t,i)=>done(w,i));
-const $=s=>document.querySelector(s);
-function draw(){const w=DATA.weeks.find(x=>'#m'+x.week===location.hash)||DATA.weeks.find(x=>!full(x))||DATA.weeks[0],[res,focus]=M[w.week-1],l=L[w.week];
-$('aside').innerHTML='<strong>Operator / 01</strong>'+P.map((p,i)=>{const ms=DATA.weeks.filter(x=>x.phase===i);return`<a class="ph" href="#m${ms[0].week}">${p[0]} <span class="m">${ms.filter(full).length}/${ms.length}</span></a>`+(i===w.phase?ms.map(x=>`<a href="#m${x.week}" ${x===w?'aria-current="page"':''}>${x.week}. ${esc(x.title)}</a>`).join(''):'')}).join('')+'<h2>Tools</h2><a href="classic.html">Schedule, backup and checklists</a>';
-$('main').innerHTML=`<div class="m">Module ${w.week} of ${DATA.weeks.length}, ${P[w.phase][0]}</div><h1>${esc(w.title)}</h1><p class="m">${esc(w.goal)}</p>
-<h2>1. Study</h2><p>${focus}.</p><ul>${res.map(k=>`<li><a href="https://${R[k][1]}" target="_blank" rel="noopener">${R[k][0]}</a></li>`).join('')}</ul>${l?`<details><summary>Read the built-in lesson</summary><p>${l.idea} ${l.deep}</p><pre>${esc(l.code)}</pre><p>Expect: ${l.expect}</p><p>If stuck: ${l.stuck}</p><p>Defender view: ${l.defend}</p></details>`:''}
-<h2>2. Practise</h2>${w.tasks.map((t,i)=>`<label><input type="checkbox" data-i="${i}" ${done(w,i)?'checked':''}><span>${esc(t.task)}</span></label>`).join('')}
-<h2>3. Prove it</h2><p>Publish: ${esc(w.deliverable)}</p><p>Challenge: ${esc(w.boss)}</p>
-<h2>Job-ready bar for this phase</h2><p>${P[w.phase][1]}</p><button>Quiz or ask the mentor</button>`;
-$('main').querySelectorAll('input').forEach(c=>c.onchange=()=>{localStorage.setItem(taskStoragePrefix+w.week+'-'+c.dataset.i,c.checked?'1':'0');const y=scrollY;draw();scrollTo(0,y)});
-$('main button').onclick=()=>window.mentor(w.week)}
+(()=>{
+const view=document.getElementById('view'),SK='purple-ai-roadmap-settings-v2';
+const get=k=>localStorage.getItem(k),done=(w,i)=>get(taskStoragePrefix+w.week+'-'+i)==='1';
+const full=w=>w.tasks.every((t,i)=>done(w,i)),some=w=>w.tasks.some((t,i)=>done(w,i));
+const now=()=>DATA.weeks.find(w=>!full(w))||DATA.weeks.at(-1);
+const cfg=()=>{try{return{launchDate:'',runwayWeeks:12,softHours:2,mainHours:6,paused:false,...JSON.parse(get(SK)||'{}')}}catch{return{runwayWeeks:12,softHours:2,mainHours:6}}};
+const check=(key,on,text)=>`<label><input type="checkbox" data-k="${esc(key)}" ${on?'checked':''}><span>${esc(text)}</span></label>`;
+const row=w=>`<a class="row" href="#m${w.week}"><span>${esc(w.title)}</span><span class="m">${full(w)?'Done':some(w)?'In progress':w.week}</span></a>`;
+function ring(cur){const gap=5,step=(360-6*gap)/32,pt=a=>{const r=(a-90)*Math.PI/180;return(200+172*Math.cos(r)).toFixed(1)+' '+(200+172*Math.sin(r)).toFixed(1)};
+ return`<svg viewBox="0 0 400 400" aria-label="Your 32 modules">${DATA.weeks.map((w,i)=>{const a=i*step+w.phase*gap+gap/2;return`<a href="#m${w.week}" aria-label="${esc(w.title)}"><title>${w.week}. ${esc(w.title)}</title><path class="${w===cur?'now':full(w)?'full':some(w)?'part':''}" d="M${pt(a)}A172 172 0 0 1 ${pt(a+step-1.2)}"/></a>`}).join('')}<text x="200" y="208">${String(cur.week).padStart(2,'0')}</text><text x="200" y="242">of 32 modules</text></svg>`}
+const V={
+today(){const w=now(),t=w.tasks.find((t,i)=>!done(w,i)),c=cfg();return`<section class="today">${ring(w)}<div><div class="m">${P[w.phase][0]}</div><h1>${esc(w.title)}</h1><div class="task"><div class="m">${c.paused?'You’re paused. Pick up whenever you like.':'Your next step'}</div><div>${esc(t?t.task:'Every task is ticked. Review your portfolio.')}</div></div><a class="btn go" href="#m${w.week}">Open module</a><button data-ask="${w.week}">Ask the mentor</button></div></section>`},
+path(){return`<h1>Your path</h1>${P.map((p,i)=>`<section class="phase"><div><h2>${p[0]}</h2><p class="m">${p[1]}</p></div><div>${DATA.weeks.filter(w=>w.phase===i).map(row).join('')}</div></section>`).join('')}`},
+module(w,tab){const[res,focus]=M[w.week-1],l=L[w.week];
+ const body={study:`<p class="big">${focus}.</p>${res.map(k=>`<a class="res" target="_blank" rel="noopener" href="https://${R[k][1]}"><span>${R[k][0]}</span><span class="m">${R[k][1].split('/')[0].replace('www.','')}</span></a>`).join('')}${l?`<details><summary>Read the lesson</summary><p>${l.idea} ${l.deep}</p><pre>${esc(l.code)}</pre><p><b>Expect:</b> ${l.expect}</p><p><b>If stuck:</b> ${l.stuck}</p><p><b>Defender view:</b> ${l.defend}</p></details>`:''}`,
+ practise:w.tasks.map((t,i)=>check(taskStoragePrefix+w.week+'-'+i,done(w,i),t.task)).join(''),
+ prove:`<h2>Publish</h2><p class="big">${esc(w.deliverable)}</p><h2>Challenge</h2><p>${esc(w.boss)}</p><h2>Interview bar</h2><p class="m">${P[w.phase][1]}</p>`}[tab];
+ return`<div class="narrow"><a class="m" href="#path">${P[w.phase][0]}, module ${w.week}</a><h1>${esc(w.title)}</h1><p class="m">${esc(w.goal)}</p><nav class="seg">${['study','practise','prove'].map(x=>`<a href="#m${w.week}-${x}" ${x===tab?'aria-current="page"':''}>${x[0].toUpperCase()+x.slice(1)}</a>`).join('')}</nav>${body}<p><button data-ask="${w.week}">Ask the mentor</button>${w.week<32?`<a class="btn" href="#m${w.week+1}">Next module</a>`:''}</p></div>`},
+career(){return`<div class="narrow"><h1>Career readiness</h1>${[...new Set(EXTRA.map(e=>e[3]))].map(g=>`<h2>${g}</h2>${EXTRA.filter(e=>e[3]===g).map(e=>check(e[0]+e[1],get(e[0]+e[1])==='1',e[2])).join('')}`).join('<br>')}</div>`},
+settings(){const c=cfg(),d=c.launchDate&&new Date(c.launchDate+'T12:00');if(d)d.setDate(d.getDate()+7*c.runwayWeeks);const h=Math.max(1,+c.mainHours||6);
+ return`<div class="narrow"><h1>Your pace</h1><p class="m">${d?'Structured study starts '+d.toDateString()+'. ':''}About ${Math.ceil(300/h)} to ${Math.ceil(350/h)} weeks of study at ${h} hours a week. No deadlines.</p>${[['launchDate','Start date','date'],['runwayWeeks','Settling-in weeks','number'],['softHours','Hours a week while settling','number'],['mainHours','Hours a week after','number']].map(([k,n,t])=>`<label>${n}<input type="${t}" min="0" data-c="${k}" value="${esc(c[k])}"></label>`).join('')}<label><input type="checkbox" data-c="paused" ${c.paused?'checked':''}>Pause my plan</label><br><h2>Backup</h2><button class="go" id="x-out">Export backup</button><label>Import a backup<input type="file" id="x-in" accept=".json"></label><button id="x-reset">Reset task ticks</button><p><a class="m" href="classic.html">Original reference page: lab setup and resource library</a></p></div>`}};
+const PRE=[taskStoragePrefix,'purple-ai-roadmap-extra-','purple-ai-roadmap-soft-','op1-uni'];
+function draw(){const h=location.hash.slice(1)||'today',m=h.match(/^m(\d+)(?:-(study|practise|prove))?$/),w=m&&DATA.weeks[m[1]-1];
+ view.innerHTML=w?V.module(w,m[2]||'study'):(V[h]||V.today)();
+ document.querySelectorAll('header nav a').forEach(a=>a.getAttribute('href')==='#'+(w?'path':h)?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'))}
+view.onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.ask)window.mentor(+b.dataset.ask);
+ if(b.id==='x-out'){const progress=Object.fromEntries(Object.keys(localStorage).filter(k=>PRE.some(p=>k.startsWith(p))).map(k=>[k,get(k)])),a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({format:'purple-team-ai-security-backup',version:2,settings:cfg(),progress},null,2)],{type:'application/json'}));a.download='operator-backup.json';a.click()}
+ if(b.id==='x-reset'){if(b.dataset.sure){Object.keys(localStorage).filter(k=>k.startsWith(taskStoragePrefix)).forEach(k=>localStorage.removeItem(k));draw()}else{b.dataset.sure=1;b.textContent='Click again to clear all task ticks'}}};
+view.onchange=async e=>{const t=e.target,{k,c}=t.dataset;
+ if(k)localStorage.setItem(k,t.checked?'1':'0');
+ if(c){localStorage.setItem(SK,JSON.stringify({...cfg(),[c]:t.type==='checkbox'?t.checked:t.value}));draw()}
+ if(t.id==='x-in'&&t.files[0])try{const p=JSON.parse(await t.files[0].text());if(p.format!=='purple-team-ai-security-backup'||!p.progress)throw 0;
+  Object.keys(localStorage).filter(k=>PRE.some(x=>k.startsWith(x))&&(k!=='op1-uni'||k in p.progress)).forEach(k=>localStorage.removeItem(k));
+  Object.entries(p.progress).forEach(([k,v])=>{if(PRE.some(x=>k.startsWith(x)))localStorage.setItem(k,v)});if(p.settings)localStorage.setItem(SK,JSON.stringify(p.settings));draw();view.insertAdjacentHTML('afterbegin','<p role="status">Backup imported.</p>')}catch{view.insertAdjacentHTML('afterbegin','<p role="alert">That file isn’t a valid backup.</p>')}};
+document.getElementById('x-mentor').onclick=()=>window.mentor(now().week);
 addEventListener('hashchange',()=>{draw();scrollTo(0,0)});draw();
+})();
