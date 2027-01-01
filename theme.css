@@ -1,0 +1,19 @@
+:root{--bg:#0e100f;--panel:#161917;--panel2:#1c201d;--line:#2b312c;--text:#e9ece5;--muted:#9ba496;--green:#c8f44a;--cyan:#9fbe97;--radius:10px}
+html{scroll-behavior:smooth}
+body{background:#0e100f linear-gradient(#ffffff05 1px,transparent 1px) 0 0/100% 32px!important;font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif!important}
+h1,h2,h3,summary{font-family:"Chakra Petch",-apple-system,sans-serif!important;letter-spacing:0!important}
+.hero,.glass-panel,.side,.section,.week{background:var(--panel)!important;backdrop-filter:none!important;box-shadow:none!important;border:1px solid var(--line)!important;border-radius:10px!important}
+.hero{min-height:0!important;padding-block:20px!important}.hero h1{font-size:clamp(1.6rem,3vw,2.4rem)!important;color:var(--text)!important;background:none!important;-webkit-text-fill-color:currentColor!important}
+.week{margin-bottom:6px!important}.week[open]{border-left:3px solid var(--green)!important}
+:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+#deck{display:grid;grid-template-columns:auto 1fr;gap:28px;align-items:center;max-width:1160px;margin:16px auto;padding:24px;border:1px solid var(--line);border-top:2px solid var(--green);border-radius:10px;background:var(--panel)}
+#ring{width:132px;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;background:radial-gradient(closest-side,var(--panel) 72%,transparent 74% 80%,var(--panel) 82% 86%,transparent 0),conic-gradient(var(--green) calc(var(--p)*1%),var(--line) 0);font:600 1.6rem "Chakra Petch",sans-serif}
+#deck h2{margin:0 0 4px}#deck p{margin:0 0 12px;color:var(--muted);max-width:68ch}
+#deck button,#les button,#plan>summary{font:inherit;color:inherit;background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:8px 14px;cursor:pointer;margin:0 6px 6px 0}
+#deck button.go{background:var(--green);color:#141710}
+#plan{max-width:1208px;margin:12px auto}
+#les{width:min(780px,94vw);max-height:90vh;background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:22px}#les::backdrop{background:#000c}
+#les pre{background:#080a09;border-left:2px solid var(--green);padding:14px;overflow:auto;color:var(--text)}
+@media(max-width:640px){#deck{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.hero{padding:24px!important}#deck,#plan{max-width:none;margin:16px 28px}.hero+#deck{margin-top:16px}
