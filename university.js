@@ -46,7 +46,7 @@ function draw(){const d=load();
 async function send(){const q=$('q').value.trim();if(!q||$('send').disabled)return;
  const d=load(),k=key(),w=mod(cur),m=mode,id=cur,hist=d.chats[k]||[];hist.push({role:'user',content:q});
  const weak=DATA.weeks.filter(x=>d.scores[x.week]?.score<7).map(x=>x.title).join('; ')||'none recorded';
- const system=`You mentor Vansh: HPE L1 infrastructure support (servers, iLO, Linux, Windows, VMware), little hands-on security, doesn't usually write code unaided. Goal: purple team, detection engineering, AI security. Mac is Apple Silicon. Labs only on systems he owns or is authorised to test. Mode: ${m}. ${MODES[m]}\nModule: ${w.title}. Goal: ${w.goal} Tasks: ${w.tasks.map(t=>t.task).join(' | ').slice(0,1500)}\nWeak modules: ${weak}`;
+ const system=`You mentor Vansh: HPE L1 infrastructure support (servers, iLO, Linux, Windows, VMware), little hands-on security, doesn't usually write code unaided. Goal: purple team, detection engineering, AI security. Mac is Apple Silicon. Labs only on systems he owns or is authorised to test. Mode: ${m}. ${MODES[m]}\nModule: ${w.title}. Run on: ${WHERE(w.week).join(". ")} Goal: ${w.goal} Tasks: ${w.tasks.map(t=>t.task).join(' | ').slice(0,1500)}\nWeak modules: ${weak}`;
  const log=$('log');log.insertAdjacentHTML('beforeend',`<div class="um user">${esc(q)}</div><div class="um">Thinking…</div>`);const out=log.lastElementChild;
  $('send').disabled=true;const ac=abort=new AbortController();let text='';
  try{const local=d.provider==='ollama',messages=[{role:'system',content:system},...hist.slice(-12)];
